@@ -30,6 +30,23 @@ const client = new OpenAI({
 app.use(cors());
 app.use(express.json());
 
+// RUTAS DE PRUEBA (GET) — para verificar que el servidor está vivo
+app.get("/", (req, res) => {
+  res.status(200).json({
+    ok: true,
+    service: "mrn-ai-server",
+    message: "Server is running ✅",
+  });
+});
+
+app.get("/health", (req, res) => {
+  res.status(200).json({
+    ok: true,
+    status: "healthy",
+    timestamp: new Date().toISOString(),
+  });
+});
+
 // ---------- RUTA: IMAGEN -> TEXTO (OCR) ----------
 app.post("/api/ai/image-to-text", upload.single("image"), async (req, res) => {
   try {
